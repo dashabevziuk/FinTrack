@@ -22,7 +22,7 @@ def by_category(transactions, month):
     totals = {}
     for t in transactions:
         if t.month == month and t.kind == EXPENSE:
-            totals[t.category] = totals.get(t.category, 0) + t.amount
+            totals[norm(t.category)] = totals.get(norm(t.category), 0) + t.amount
     return dict(sorted(totals.items(), key=lambda kv: kv[1], reverse=True))
 
 
