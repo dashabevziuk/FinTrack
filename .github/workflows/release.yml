@@ -1,0 +1,36 @@
+name: FinTrack release
+
+on:
+  push:
+    branches: [ main ]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: windows-latest
+    steps:
+      - name: Інформація про автора
+        run: |
+          echo "Авторка: Бевзюк Дар'я Дмитрівна, група КВ-42"
+          echo "Коміт: ${{ github.sha }}"
+          echo "Запустив(ла): ${{ github.actor }}"
+
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Збирання FinTrack.exe
+        run: |
+          pip install pyinstaller
+          pyinstaller --onefile --name FinTrack run.py
+
+      - name: Публікація релізу
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.${{ github.run_number }}
+          name: FinTrack v1.${{ github.run_number }}
+          files: dist/FinTrack.exe
