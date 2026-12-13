@@ -28,3 +28,12 @@ def test_forecast():
     # 10400 грн за 15 днів листопада → 10400 / 15 · 30 = 20800
     assert forecast(data(), "2026-11", date(2026, 11, 15)) == 20800
 
+
+
+def test_bug1_category_case_and_spaces():
+    """BUG-1: «кафе», «Кафе » і «Кафе» — одна категорія; бюджет має враховувати всі."""
+    items = [Transaction("2026-11-05", 900, EXPENSE, "Кафе"),
+             Transaction("2026-11-12", 600, EXPENSE, "кафе"),
+             Transaction("2026-11-20", 300, EXPENSE, "Кафе ")]
+    assert by_category(items, "2026-11") == {"Кафе": 1800}
+    assert budget_status(items, {"Кафе": 1500}, "2026-11")[0][2:] == (1800, 120)
